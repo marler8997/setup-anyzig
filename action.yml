@@ -62,7 +62,8 @@ runs:
 
         if [[ "$EXT" == "zip" ]]; then
           curl -fsSL -o anyzig.zip "$URL"
-          unzip -o anyzig.zip -d "$HOME/anyzig"
+          # Windows' bsdtar reads zip; Git Bash's `tar` is GNU tar, which can't
+          /c/Windows/System32/tar.exe -xf anyzig.zip -C "$HOME/anyzig"
           rm anyzig.zip
         else
           curl -fsSL "$URL" | tar -xz -C "$HOME/anyzig"
